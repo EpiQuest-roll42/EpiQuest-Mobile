@@ -1,3 +1,13 @@
 {
-    "welcome": "Welcome"
+    "welcome": "Welcome",
+    "tagline": "Ta fiche et tes dés, partout.",
+    "create_account": "Create account",
+    "login": "Login",
+    "password": {
+        "password": "Password",
+        "show": "Show",
+        "hide": "Hide",
+        "forgotten": "Forgot password?"
+    },
+    "email": "Email"
 }

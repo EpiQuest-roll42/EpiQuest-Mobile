@@ -44,6 +44,41 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Welcome'
 	String get welcome => 'Welcome';
+
+	/// en: 'Ta fiche et tes dés, partout.'
+	String get tagline => 'Ta fiche et tes dés, partout.';
+
+	/// en: 'Create account'
+	String get create_account => 'Create account';
+
+	/// en: 'Login'
+	String get login => 'Login';
+
+	late final Translations$password$en password = Translations$password$en._(_root);
+
+	/// en: 'Email'
+	String get email => 'Email';
+}
+
+// Path: password
+class Translations$password$en {
+	Translations$password$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Password'
+	String get password => 'Password';
+
+	/// en: 'Show'
+	String get show => 'Show';
+
+	/// en: 'Hide'
+	String get hide => 'Hide';
+
+	/// en: 'Forgot password?'
+	String get forgotten => 'Forgot password?';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -55,6 +90,14 @@ extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'welcome' => 'Welcome',
+			'tagline' => 'Ta fiche et tes dés, partout.',
+			'create_account' => 'Create account',
+			'login' => 'Login',
+			'password.password' => 'Password',
+			'password.show' => 'Show',
+			'password.hide' => 'Hide',
+			'password.forgotten' => 'Forgot password?',
+			'email' => 'Email',
 			_ => null,
 		};
 	}

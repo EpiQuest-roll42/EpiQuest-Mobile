@@ -39,6 +39,24 @@ class TranslationsFr with BaseTranslations<AppLocale, Translations> implements T
 
 	// Translations
 	@override String get welcome => 'Bienvenue';
+	@override String get tagline => 'Ta fiche et tes dés, partout.';
+	@override String get create_account => 'Créer un compte';
+	@override String get login => 'Se connecter';
+	@override late final _Translations$password$fr password = _Translations$password$fr._(_root);
+	@override String get email => 'Email';
+}
+
+// Path: password
+class _Translations$password$fr implements Translations$password$en {
+	_Translations$password$fr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get password => 'Mot de passe';
+	@override String get show => 'Afficher';
+	@override String get hide => 'Cacher';
+	@override String get forgotten => 'Mot de passe oublié ?';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -50,6 +68,14 @@ extension on TranslationsFr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'welcome' => 'Bienvenue',
+			'tagline' => 'Ta fiche et tes dés, partout.',
+			'create_account' => 'Créer un compte',
+			'login' => 'Se connecter',
+			'password.password' => 'Mot de passe',
+			'password.show' => 'Afficher',
+			'password.hide' => 'Cacher',
+			'password.forgotten' => 'Mot de passe oublié ?',
+			'email' => 'Email',
 			_ => null,
 		};
 	}
