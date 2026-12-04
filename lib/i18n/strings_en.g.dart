@@ -54,10 +54,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Login'
 	String get login => 'Login';
 
-	late final Translations$password$en password = Translations$password$en._(_root);
+	/// en: 'Logout'
+	String get logout => 'Logout';
 
-	/// en: 'Email'
-	String get email => 'Email';
+	late final Translations$password$en password = Translations$password$en._(_root);
+	late final Translations$email$en email = Translations$email$en._(_root);
+	late final Translations$pseudo$en pseudo = Translations$pseudo$en._(_root);
+
+	/// en: 'Accept Terms of Use'
+	String get accept_tos => 'Accept Terms of Use';
 }
 
 // Path: password
@@ -79,6 +84,75 @@ class Translations$password$en {
 
 	/// en: 'Forgot password?'
 	String get forgotten => 'Forgot password?';
+
+	late final Translations$password$errors$en errors = Translations$password$errors$en._(_root);
+}
+
+// Path: email
+class Translations$email$en {
+	Translations$email$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Email'
+	String get email => 'Email';
+
+	late final Translations$email$errors$en errors = Translations$email$errors$en._(_root);
+}
+
+// Path: pseudo
+class Translations$pseudo$en {
+	Translations$pseudo$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pseudo'
+	String get pseudo => 'Pseudo';
+
+	late final Translations$pseudo$errors$en errors = Translations$pseudo$errors$en._(_root);
+}
+
+// Path: password.errors
+class Translations$password$errors$en {
+	Translations$password$errors$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No password'
+	String get no_password => 'No password';
+}
+
+// Path: email.errors
+class Translations$email$errors$en {
+	Translations$email$errors$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No email'
+	String get no_email => 'No email';
+
+	/// en: 'Not a valid email address'
+	String get invalid_email => 'Not a valid email address';
+}
+
+// Path: pseudo.errors
+class Translations$pseudo$errors$en {
+	Translations$pseudo$errors$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'You need to choose a pseudonyme.'
+	String get no_pseudo => 'You need to choose a pseudonyme.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -93,11 +167,18 @@ extension on Translations {
 			'tagline' => 'Ta fiche et tes dés, partout.',
 			'create_account' => 'Create account',
 			'login' => 'Login',
+			'logout' => 'Logout',
 			'password.password' => 'Password',
 			'password.show' => 'Show',
 			'password.hide' => 'Hide',
 			'password.forgotten' => 'Forgot password?',
-			'email' => 'Email',
+			'password.errors.no_password' => 'No password',
+			'email.email' => 'Email',
+			'email.errors.no_email' => 'No email',
+			'email.errors.invalid_email' => 'Not a valid email address',
+			'pseudo.pseudo' => 'Pseudo',
+			'pseudo.errors.no_pseudo' => 'You need to choose a pseudonyme.',
+			'accept_tos' => 'Accept Terms of Use',
 			_ => null,
 		};
 	}

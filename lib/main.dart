@@ -25,6 +25,11 @@ class MyApp extends StatelessWidget {
         fontSize: 14,
         color: Color.fromARGB(255, 155, 28, 28),
       ),
+      titleLarge: const TextStyle(
+        fontFamily: 'Lora',
+        fontSize: 28,
+        color: Color.fromARGB(255, 43, 29, 20),
+      ),
     );
     final themeData = ThemeData(
       inputDecorationTheme: const InputDecorationTheme(
@@ -42,6 +47,9 @@ class MyApp extends StatelessWidget {
         style: ButtonStyle(
           backgroundColor: WidgetStatePropertyAll(
             Color.fromARGB(255, 234, 223, 201),
+          ),
+          foregroundColor: WidgetStatePropertyAll(
+            Color.fromARGB(255, 43, 29, 20),
           ),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(
@@ -73,6 +81,12 @@ class MyApp extends StatelessWidget {
           foregroundColor: WidgetStatePropertyAll(textTheme.labelMedium?.color),
         ),
       ),
+      checkboxTheme: CheckboxTheme.of(context).copyWith(
+        fillColor: const .fromMap({
+          WidgetState.selected: Color.fromARGB(255, 155, 28, 28),
+          WidgetState.any: Colors.transparent,
+        }),
+      ),
       colorScheme: .fromSeed(
         seedColor: const Color.fromARGB(255, 244, 236, 221),
       ),
@@ -84,7 +98,7 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       title: 'Flutter Demo',
       theme: themeData,
-      home: const MyHomePage(title: 'My Home Page'),
+      home: const MyHomePage(),
     );
   }
 }
@@ -92,10 +106,7 @@ class MyApp extends StatelessWidget {
 /// Home page class
 class MyHomePage extends StatefulWidget {
   /// Home page constructor
-  const MyHomePage({required this.title, super.key});
-
-  /// Page title
-  final String title;
+  const MyHomePage({super.key});
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();

@@ -3,11 +3,28 @@
     "tagline": "Ta fiche et tes dés, partout.",
     "create_account": "Créer un compte",
     "login": "Se connecter",
+    "logout": "Se déconnecter",
     "password": {
         "password": "Mot de passe",
         "show": "Afficher",
         "hide": "Cacher",
-        "forgotten": "Mot de passe oublié ?"
+        "forgotten": "Mot de passe oublié ?",
+        "errors": {
+            "no_password": "Pas de mot de passe"
+        }
     },
-    "email": "Email"
+    "email": {
+        "email": "Adresse e-mail",
+        "errors": {
+            "no_email": "Pas d'adresse e-mail",
+            "invalid_email": "L'adresse e-mail n'est pas valide"
+        }
+    },
+    "pseudo": {
+        "pseudo": "Pseudo",
+        "errors": {
+            "no_pseudo": "Vous devez choisir un pseudo."
+        }
+    },
+    "accept_tos": "J'accepte les conditions d'utilisation"
 }
