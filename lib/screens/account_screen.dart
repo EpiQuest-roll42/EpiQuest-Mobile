@@ -1,6 +1,6 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/colors.dart';
+import 'package:roll42/extensions/widget_list.dart';
 import 'package:roll42/i18n/strings.g.dart';
 import 'package:roll42/widgets/campaign_selection_button.dart';
 import 'package:roll42/widgets/pawns/ally.dart';
@@ -21,81 +21,86 @@ class AccountScreen extends StatelessWidget {
           crossAxisAlignment: .stretch,
           mainAxisAlignment: .spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: .start,
-              spacing: 14,
-              children: [
-                const Row(
-                  spacing: 14,
-                  children: [
-                    AllyPawn(
-                      playerInitials: 'ar',
-                      hasShadow: false,
-                      backgroundColorOverride: AppColors.accentDefault,
-                      scale: 1.6,
-                    ),
-                    Column(
-                      crossAxisAlignment: .start,
-                      spacing: 2,
-                      children: [
-                        Text(
-                          'Username',
-                          style: TextStyle(fontSize: 24, fontWeight: .bold),
-                        ), // TODO: Replace with real data
-                        Text(
-                          '@username - email address',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: AppColors.textMuted,
-                          ),
-                        ), // TODO: Replace with real data
-                      ],
-                    ),
-                  ],
-                ),
-                const Text(
-                  'Mes campagnes',
-                  style: TextStyle(fontSize: 18, fontWeight: .bold),
-                ), // TODO: Replace with real data
-                const CampaignSelectionButton(),
-                const CampaignSelectionButton(),
-                Text(
-                  t.account.account,
-                  style: const TextStyle(fontSize: 18, fontWeight: .bold),
-                ),
-                Container(
-                  decoration: const BoxDecoration(
-                    color: AppColors.backgroundSurface,
-                    border: BoxBorder.fromBorderSide(
-                      BorderSide(color: AppColors.borderDefault),
-                    ),
-                    borderRadius: BorderRadius.all(Radius.circular(12)),
+            const Padding(
+              padding: EdgeInsets.only(top: 10, bottom: 14),
+              child: Row(
+                spacing: 14,
+                children: [
+                  AllyPawn(
+                    playerInitials: 'ar', // TODO: Replace with real data
+                    hasShadow: false,
+                    backgroundColorOverride: AppColors.accentDefault,
+                    scale: 1.6,
                   ),
-                  child: Column(
+                  Column(
+                    crossAxisAlignment: .start,
+                    spacing: 2,
                     children: [
-                      SettingsCategoryButton(
-                        title: t.account.account_and_security.title,
-                        description: t.account.account_and_security.description,
-                        position: .top,
-                      ),
-                      const Divider(height: 0),
-                      SettingsCategoryButton(
-                        title: t.account.accessibility.title,
-                        description: t.account.accessibility.description,
-                      ),
-                      const Divider(height: 0),
-                      SettingsCategoryButton(
-                        title: t.account.notifications.title,
-                        description: t.account.notifications.description,
-                        position: .bottom,
-                      ),
+                      Text(
+                        'Username',
+                        style: TextStyle(fontSize: 24, fontWeight: .bold),
+                      ), // TODO: Replace with real data
+                      Text(
+                        '@username - email address',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textMuted,
+                        ),
+                      ), // TODO: Replace with real data
                     ],
                   ),
-                ),
-              ],
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  const Text(
+                    'Mes campagnes',
+                    style: TextStyle(fontSize: 18, fontWeight: .bold),
+                  ), // TODO: Replace with real data
+                  const CampaignSelectionButton(),
+                  const CampaignSelectionButton(),
+                  Text(
+                    t.account.account,
+                    style: const TextStyle(fontSize: 18, fontWeight: .bold),
+                  ),
+                  Container(
+                    decoration: const BoxDecoration(
+                      color: AppColors.backgroundSurface,
+                      border: BoxBorder.fromBorderSide(
+                        BorderSide(color: AppColors.borderDefault),
+                      ),
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                    ),
+                    child: Column(
+                      children: [
+                        SettingsCategoryButton(
+                          title: t.account.account_and_security.title,
+                          description:
+                              t.account.account_and_security.description,
+                          position: .top,
+                        ),
+                        const Divider(height: 0),
+                        SettingsCategoryButton(
+                          title: t.account.accessibility.title,
+                          description: t.account.accessibility.description,
+                        ),
+                        const Divider(height: 0),
+                        SettingsCategoryButton(
+                          title: t.account.notifications.title,
+                          description: t.account.notifications.description,
+                          position: .bottom,
+                        ),
+                      ],
+                    ),
+                  ),
+                ].addSpacing(14, .vertical),
+              ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
+              padding: const EdgeInsets.only(top: 14, bottom: 10),
               child: FilledButton(onPressed: () {}, child: Text(t.logout)),
             ),
           ],
