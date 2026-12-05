@@ -26,5 +26,20 @@
             "no_pseudo": "Vous devez choisir un pseudo."
         }
     },
-    "accept_tos": "J'accepte les conditions d'utilisation"
+    "accept_tos": "J'accepte les conditions d'utilisation",
+    "account": {
+        "account": "Compte",
+        "account_and_security": {
+            "title": "Compte et sécurité",
+            "description": "E-mail, mot de passe, sessions"
+        },
+        "accessibility": {
+            "title": "Accessibilité",
+            "description": "Animations des dés, taille du texte"
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Rappel de séances"
+        }
+    }
 }

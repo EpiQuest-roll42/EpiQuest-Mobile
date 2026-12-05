@@ -47,6 +47,7 @@ class TranslationsFr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$email$fr email = _Translations$email$fr._(_root);
 	@override late final _Translations$pseudo$fr pseudo = _Translations$pseudo$fr._(_root);
 	@override String get accept_tos => 'J\'accepte les conditions d\'utilisation';
+	@override late final _Translations$account$fr account = _Translations$account$fr._(_root);
 }
 
 // Path: password
@@ -85,6 +86,19 @@ class _Translations$pseudo$fr implements Translations$pseudo$en {
 	@override late final _Translations$pseudo$errors$fr errors = _Translations$pseudo$errors$fr._(_root);
 }
 
+// Path: account
+class _Translations$account$fr implements Translations$account$en {
+	_Translations$account$fr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get account => 'Compte';
+	@override late final _Translations$account$account_and_security$fr account_and_security = _Translations$account$account_and_security$fr._(_root);
+	@override late final _Translations$account$accessibility$fr accessibility = _Translations$account$accessibility$fr._(_root);
+	@override late final _Translations$account$notifications$fr notifications = _Translations$account$notifications$fr._(_root);
+}
+
 // Path: password.errors
 class _Translations$password$errors$fr implements Translations$password$errors$en {
 	_Translations$password$errors$fr._(this._root);
@@ -116,6 +130,39 @@ class _Translations$pseudo$errors$fr implements Translations$pseudo$errors$en {
 	@override String get no_pseudo => 'Vous devez choisir un pseudo.';
 }
 
+// Path: account.account_and_security
+class _Translations$account$account_and_security$fr implements Translations$account$account_and_security$en {
+	_Translations$account$account_and_security$fr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Compte et sécurité';
+	@override String get description => 'E-mail, mot de passe, sessions';
+}
+
+// Path: account.accessibility
+class _Translations$account$accessibility$fr implements Translations$account$accessibility$en {
+	_Translations$account$accessibility$fr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Accessibilité';
+	@override String get description => 'Animations des dés, taille du texte';
+}
+
+// Path: account.notifications
+class _Translations$account$notifications$fr implements Translations$account$notifications$en {
+	_Translations$account$notifications$fr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Notifications';
+	@override String get description => 'Rappel de séances';
+}
+
 /// The flat map containing all translations for locale <fr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -140,6 +187,13 @@ extension on TranslationsFr {
 			'pseudo.pseudo' => 'Pseudo',
 			'pseudo.errors.no_pseudo' => 'Vous devez choisir un pseudo.',
 			'accept_tos' => 'J\'accepte les conditions d\'utilisation',
+			'account.account' => 'Compte',
+			'account.account_and_security.title' => 'Compte et sécurité',
+			'account.account_and_security.description' => 'E-mail, mot de passe, sessions',
+			'account.accessibility.title' => 'Accessibilité',
+			'account.accessibility.description' => 'Animations des dés, taille du texte',
+			'account.notifications.title' => 'Notifications',
+			'account.notifications.description' => 'Rappel de séances',
 			_ => null,
 		};
 	}

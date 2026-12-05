@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:roll42/colors.dart';
 import 'package:roll42/i18n/strings.g.dart';
 
 import 'screens/login_screen.dart';
@@ -23,12 +24,12 @@ class MyApp extends StatelessWidget {
       labelMedium: const TextStyle(
         fontFamily: 'Inter',
         fontSize: 14,
-        color: Color.fromARGB(255, 155, 28, 28),
+        color: AppColors.accentDefault,
       ),
       titleLarge: const TextStyle(
         fontFamily: 'Lora',
         fontSize: 28,
-        color: Color.fromARGB(255, 43, 29, 20),
+        color: AppColors.textPrimary,
       ),
     );
     final themeData = ThemeData(
@@ -37,7 +38,7 @@ class MyApp extends StatelessWidget {
         floatingLabelBehavior: FloatingLabelBehavior.always,
         border: ShapedInputBorder(
           shape: RoundedRectangleBorder(
-            side: BorderSide(color: Color.fromARGB(255, 142, 123, 90)),
+            side: BorderSide(color: AppColors.borderDefault),
             borderRadius: BorderRadiusGeometry.all(Radius.circular(8)),
           ),
         ),
@@ -45,15 +46,11 @@ class MyApp extends StatelessWidget {
       ),
       outlinedButtonTheme: const OutlinedButtonThemeData(
         style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(
-            Color.fromARGB(255, 234, 223, 201),
-          ),
-          foregroundColor: WidgetStatePropertyAll(
-            Color.fromARGB(255, 43, 29, 20),
-          ),
+          backgroundColor: WidgetStatePropertyAll(AppColors.backgroundRaised),
+          foregroundColor: WidgetStatePropertyAll(AppColors.textPrimary),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(
-              side: BorderSide(color: Color.fromARGB(255, 142, 123, 90)),
+              side: BorderSide(color: AppColors.borderDefault),
               borderRadius: BorderRadiusGeometry.all(Radius.circular(10)),
             ),
           ),
@@ -62,9 +59,7 @@ class MyApp extends StatelessWidget {
       ),
       filledButtonTheme: const FilledButtonThemeData(
         style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(
-            Color.fromARGB(255, 155, 28, 28),
-          ),
+          backgroundColor: WidgetStatePropertyAll(AppColors.accentDefault),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(
               // side: BorderSide(color: Color.fromARGB(1, 142, 123, 90)),
@@ -77,18 +72,18 @@ class MyApp extends StatelessWidget {
       textTheme: textTheme,
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
-          // textStyle: WidgetStatePropertyAll(textTheme.labelMedium),
           foregroundColor: WidgetStatePropertyAll(textTheme.labelMedium?.color),
         ),
       ),
       checkboxTheme: CheckboxTheme.of(context).copyWith(
         fillColor: const .fromMap({
-          WidgetState.selected: Color.fromARGB(255, 155, 28, 28),
+          WidgetState.selected: AppColors.accentDefault,
           WidgetState.any: Colors.transparent,
         }),
       ),
       colorScheme: .fromSeed(
-        seedColor: const Color.fromARGB(255, 244, 236, 221),
+        seedColor: AppColors.backgroundApp,
+        surface: AppColors.backgroundApp,
       ),
     );
 
@@ -96,7 +91,7 @@ class MyApp extends StatelessWidget {
       locale: TranslationProvider.of(context).flutterLocale,
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      title: 'Flutter Demo',
+      title: 'Roll42',
       theme: themeData,
       home: const MyHomePage(),
     );

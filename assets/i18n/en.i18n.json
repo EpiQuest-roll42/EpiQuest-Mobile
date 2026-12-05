@@ -26,5 +26,20 @@
             "no_pseudo": "You need to choose a pseudonyme."
         }
     },
-    "accept_tos": "Accept Terms of Use"
+    "accept_tos": "Accept Terms of Use",
+    "account": {
+        "account": "Account",
+        "account_and_security": {
+            "title": "Account and security",
+            "description": "Email, password, sessions"
+        },
+        "accessibility": {
+            "title": "Accessibility",
+            "description": "Dice animations, text size"
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Sessions reminder"
+        }
+    }
 }

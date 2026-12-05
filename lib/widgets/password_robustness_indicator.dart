@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:roll42/colors.dart';
 
 class PasswordRobustnessIndicator extends StatefulWidget {
   const PasswordRobustnessIndicator({super.key, required this.robustness})
@@ -37,7 +38,7 @@ class _PasswordRobustnessIndicatorState
             decoration: BoxDecoration(
               color: index <= widget.robustness
                   ? robustnessColors[widget.robustness]
-                  : const Color.fromARGB(255, 234, 223, 201),
+                  : AppColors.backgroundRaised,
               borderRadius: const BorderRadius.all(Radius.circular(3)),
             ),
           );

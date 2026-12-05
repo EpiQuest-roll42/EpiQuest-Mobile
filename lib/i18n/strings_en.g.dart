@@ -63,6 +63,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Accept Terms of Use'
 	String get accept_tos => 'Accept Terms of Use';
+
+	late final Translations$account$en account = Translations$account$en._(_root);
 }
 
 // Path: password
@@ -116,6 +118,22 @@ class Translations$pseudo$en {
 	late final Translations$pseudo$errors$en errors = Translations$pseudo$errors$en._(_root);
 }
 
+// Path: account
+class Translations$account$en {
+	Translations$account$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Account'
+	String get account => 'Account';
+
+	late final Translations$account$account_and_security$en account_and_security = Translations$account$account_and_security$en._(_root);
+	late final Translations$account$accessibility$en accessibility = Translations$account$accessibility$en._(_root);
+	late final Translations$account$notifications$en notifications = Translations$account$notifications$en._(_root);
+}
+
 // Path: password.errors
 class Translations$password$errors$en {
 	Translations$password$errors$en._(this._root);
@@ -155,6 +173,51 @@ class Translations$pseudo$errors$en {
 	String get no_pseudo => 'You need to choose a pseudonyme.';
 }
 
+// Path: account.account_and_security
+class Translations$account$account_and_security$en {
+	Translations$account$account_and_security$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Account and security'
+	String get title => 'Account and security';
+
+	/// en: 'Email, password, sessions'
+	String get description => 'Email, password, sessions';
+}
+
+// Path: account.accessibility
+class Translations$account$accessibility$en {
+	Translations$account$accessibility$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Accessibility'
+	String get title => 'Accessibility';
+
+	/// en: 'Dice animations, text size'
+	String get description => 'Dice animations, text size';
+}
+
+// Path: account.notifications
+class Translations$account$notifications$en {
+	Translations$account$notifications$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Notifications'
+	String get title => 'Notifications';
+
+	/// en: 'Sessions reminder'
+	String get description => 'Sessions reminder';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -179,6 +242,13 @@ extension on Translations {
 			'pseudo.pseudo' => 'Pseudo',
 			'pseudo.errors.no_pseudo' => 'You need to choose a pseudonyme.',
 			'accept_tos' => 'Accept Terms of Use',
+			'account.account' => 'Account',
+			'account.account_and_security.title' => 'Account and security',
+			'account.account_and_security.description' => 'Email, password, sessions',
+			'account.accessibility.title' => 'Accessibility',
+			'account.accessibility.description' => 'Dice animations, text size',
+			'account.notifications.title' => 'Notifications',
+			'account.notifications.description' => 'Sessions reminder',
 			_ => null,
 		};
 	}

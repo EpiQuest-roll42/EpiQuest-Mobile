@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:roll42/colors.dart';
 import 'package:roll42/i18n/strings.g.dart';
 import 'package:roll42/widgets/campaign_selection_button.dart';
 import 'package:roll42/widgets/pawns/ally.dart';
@@ -22,96 +23,71 @@ class AccountScreen extends StatelessWidget {
           children: [
             Column(
               crossAxisAlignment: .start,
+              spacing: 14,
               children: [
                 const Row(
+                  spacing: 14,
                   children: [
-                    AllyPawn(),
+                    AllyPawn(
+                      playerInitials: 'ar',
+                      hasShadow: false,
+                      backgroundColorOverride: AppColors.accentDefault,
+                      scale: 1.6,
+                    ),
                     Column(
                       crossAxisAlignment: .start,
+                      spacing: 2,
                       children: [
-                        Text('Username'), // TODO: Replace with real data
+                        Text(
+                          'Username',
+                          style: TextStyle(fontSize: 24, fontWeight: .bold),
+                        ), // TODO: Replace with real data
                         Text(
                           '@username - email address',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.textMuted,
+                          ),
                         ), // TODO: Replace with real data
                       ],
                     ),
                   ],
                 ),
-                const Text('Mes campagnes'), // TODO: Replace with real data
+                const Text(
+                  'Mes campagnes',
+                  style: TextStyle(fontSize: 18, fontWeight: .bold),
+                ), // TODO: Replace with real data
                 const CampaignSelectionButton(),
                 const CampaignSelectionButton(),
-                const Text('Compte'), // TODO: Replace with real data
+                Text(
+                  t.account.account,
+                  style: const TextStyle(fontSize: 18, fontWeight: .bold),
+                ),
                 Container(
                   decoration: const BoxDecoration(
-                    color: Color.fromARGB(255, 251, 247, 238),
+                    color: AppColors.backgroundSurface,
                     border: BoxBorder.fromBorderSide(
-                      BorderSide(color: Color.fromARGB(255, 142, 123, 90)),
+                      BorderSide(color: AppColors.borderDefault),
                     ),
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
                   ),
-                  child: const Column(
+                  child: Column(
                     children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Row(
-                          mainAxisAlignment: .spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: .start,
-                              children: [
-                                Text(
-                                  'Compte et sécurité',
-                                ), // TODO: Replace with real data
-                                Text(
-                                  'E-mail, mot de passe, sessions',
-                                ), // TODO: Replace with real data
-                              ],
-                            ),
-                            Icon(Icons.arrow_forward_ios_rounded),
-                          ],
-                        ),
+                      SettingsCategoryButton(
+                        title: t.account.account_and_security.title,
+                        description: t.account.account_and_security.description,
+                        position: .top,
                       ),
-                      Divider(),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Row(
-                          mainAxisAlignment: .spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: .start,
-                              children: [
-                                Text(
-                                  'Accessibilité',
-                                ), // TODO: Replace with real data
-                                Text(
-                                  'Animations des dés, taille du texte',
-                                ), // TODO: Replace with real data
-                              ],
-                            ),
-                            Icon(Icons.arrow_forward_ios_rounded),
-                          ],
-                        ),
+                      const Divider(height: 0),
+                      SettingsCategoryButton(
+                        title: t.account.accessibility.title,
+                        description: t.account.accessibility.description,
                       ),
-                      Divider(),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Row(
-                          mainAxisAlignment: .spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: .start,
-                              children: [
-                                Text(
-                                  'Notifications',
-                                ), // TODO: Replace with real data
-                                Text(
-                                  'Rappels de séance',
-                                ), // TODO: Replace with real data
-                              ],
-                            ),
-                            Icon(Icons.arrow_forward_ios_rounded),
-                          ],
-                        ),
+                      const Divider(height: 0),
+                      SettingsCategoryButton(
+                        title: t.account.notifications.title,
+                        description: t.account.notifications.description,
+                        position: .bottom,
                       ),
                     ],
                   ),
@@ -123,6 +99,65 @@ class AccountScreen extends StatelessWidget {
               child: FilledButton(onPressed: () {}, child: Text(t.logout)),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+enum SettingsButtonPosition { top, inside, bottom }
+
+class SettingsCategoryButton extends StatelessWidget {
+  SettingsCategoryButton({
+    super.key,
+    required this.title,
+    required this.description,
+    this.position = .inside,
+  });
+
+  final String title;
+  final String description;
+  final SettingsButtonPosition position;
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = Radius.circular(10);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {},
+        borderRadius: switch (position) {
+          .top => const BorderRadius.only(topLeft: radius, topRight: radius),
+          .inside => null,
+          .bottom => const BorderRadius.only(
+            bottomLeft: radius,
+            bottomRight: radius,
+          ),
+        },
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 14,
+            right: 10,
+            top: 10,
+            bottom: 10,
+          ),
+          child: Row(
+            mainAxisAlignment: .spaceBetween,
+            spacing: 10,
+            children: [
+              Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(fontWeight: .bold, fontSize: 15),
+                  ),
+                  Text(description, style: const TextStyle(fontSize: 12)),
+                ],
+              ),
+              const Icon(Icons.arrow_forward_ios_rounded),
+            ],
+          ),
         ),
       ),
     );

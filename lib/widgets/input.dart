@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:roll42/colors.dart';
 import 'package:roll42/i18n/strings.g.dart';
 
 class Input extends StatefulWidget {
@@ -61,7 +62,7 @@ class _InputState extends State<Input> {
                 if (state.hasError)
                   Text(
                     state.errorText ?? '',
-                    style: const TextStyle(color: Colors.red),
+                    style: const TextStyle(color: AppColors.stateDanger),
                   ),
               ],
             ),
@@ -72,6 +73,8 @@ class _InputState extends State<Input> {
               decoration: InputDecoration(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                 error: state.hasError ? const SizedBox.shrink() : null,
+                filled: true,
+                fillColor: AppColors.backgroundSurface,
                 suffixIcon: widget.showObscureToggle
                     ? TextButton(
                         onPressed: _toggleObscured,
