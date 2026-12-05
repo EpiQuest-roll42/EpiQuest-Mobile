@@ -3,7 +3,7 @@ import 'package:roll42/colors.dart';
 import 'package:roll42/i18n/strings.g.dart';
 
 class Input extends StatefulWidget {
-  Input({
+  const Input({
     super.key,
     required this.label,
     this.initialValue,
@@ -33,7 +33,7 @@ class Input extends StatefulWidget {
 class _InputState extends State<Input> {
   late bool isTextObscured = widget.obscureText;
   late final TextStyle actualLabelStyle =
-      widget.labelStyle ?? const TextStyle(fontWeight: .bold, fontSize: 14);
+      widget.labelStyle ?? const TextStyle(fontWeight: .w600, fontSize: 14);
   late final TextStyle actualContentStyle =
       widget.contentStyle ?? const TextStyle(fontSize: 16);
 

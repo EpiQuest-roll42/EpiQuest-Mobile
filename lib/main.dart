@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/colors.dart';
 import 'package:roll42/i18n/strings.g.dart';
 
-import 'screens/login_screen.dart';
+import 'package:roll42/screens/login_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +33,21 @@ class MyApp extends StatelessWidget {
         color: AppColors.textPrimary,
       ),
     );
+    final googleTextTheme = GoogleFonts.interTextTheme(TextTheme.of(context))
+        .copyWith(
+          labelMedium: const TextStyle(
+            fontSize: 14,
+            color: AppColors.accentDefault,
+          ),
+          titleLarge: GoogleFonts.lora(
+            textStyle: const TextStyle(
+              fontSize: 28,
+              fontWeight: .bold,
+              color: AppColors.textPrimary,
+            ),
+          ),
+        );
+
     final themeData = ThemeData(
       inputDecorationTheme: const InputDecorationTheme(
         floatingLabelAlignment: FloatingLabelAlignment.start,
@@ -69,7 +85,7 @@ class MyApp extends StatelessWidget {
           fixedSize: WidgetStatePropertyAll(Size.fromHeight(48)),
         ),
       ),
-      textTheme: textTheme,
+      textTheme: googleTextTheme,
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
           foregroundColor: WidgetStatePropertyAll(textTheme.labelMedium?.color),

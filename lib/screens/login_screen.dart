@@ -40,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _formKey.currentState!.save();
       Navigator.push<void>(
         context,
-        MaterialPageRoute(builder: (context) => AccountScreen()),
+        MaterialPageRoute(builder: (context) => const AccountScreen()),
       );
     }
   }

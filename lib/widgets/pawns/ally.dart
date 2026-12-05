@@ -1,6 +1,7 @@
 import 'dart:core';
 
 import 'package:flutter/widgets.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/colors.dart';
 
@@ -47,7 +48,7 @@ class AllyPawn extends StatelessWidget {
           child: Center(
             child: Text(
               playerInitials.toUpperCase(),
-              style: const TextStyle(
+              style: GoogleFonts.lora(
                 color: AppColors.textOnAccent,
                 fontSize: 14,
                 fontWeight: .bold,

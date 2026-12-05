@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/colors.dart';
 import 'package:roll42/extensions/widget_list.dart';
@@ -21,12 +22,12 @@ class AccountScreen extends StatelessWidget {
           crossAxisAlignment: .stretch,
           mainAxisAlignment: .spaceBetween,
           children: [
-            const Padding(
-              padding: EdgeInsets.only(top: 10, bottom: 14),
+            Padding(
+              padding: const EdgeInsets.only(top: 10, bottom: 14),
               child: Row(
                 spacing: 14,
                 children: [
-                  AllyPawn(
+                  const AllyPawn(
                     playerInitials: 'ar', // TODO: Replace with real data
                     hasShadow: false,
                     backgroundColorOverride: AppColors.accentDefault,
@@ -38,11 +39,14 @@ class AccountScreen extends StatelessWidget {
                     children: [
                       Text(
                         'Username',
-                        style: TextStyle(fontSize: 24, fontWeight: .bold),
+                        style: GoogleFonts.lora(
+                          fontSize: 24,
+                          fontWeight: .bold,
+                        ),
                       ), // TODO: Replace with real data
                       Text(
                         '@username - email address',
-                        style: TextStyle(
+                        style: GoogleFonts.inter(
                           fontSize: 13,
                           color: AppColors.textMuted,
                         ),
@@ -113,7 +117,7 @@ class AccountScreen extends StatelessWidget {
 enum SettingsButtonPosition { top, inside, bottom }
 
 class SettingsCategoryButton extends StatelessWidget {
-  SettingsCategoryButton({
+  const SettingsCategoryButton({
     super.key,
     required this.title,
     required this.description,

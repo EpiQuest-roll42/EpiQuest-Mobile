@@ -29,15 +29,17 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   cupertino_icons: ^2.0.0
+  email_validator: '^2.1.17'
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.3.2
+  google_fonts: ^9.0.0
   material_ui: ^1.11.1
+  path_provider: ^2.1.6
   slang: ^4.19.2
   slang_flutter: ^4.19.0
-  email_validator: '^2.1.17'
 
 dev_dependencies:
   flutter_test:

@@ -1,5 +1,4 @@
 import 'package:email_validator/email_validator.dart';
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/i18n/strings.g.dart';
 import 'package:roll42/widgets/input.dart';
