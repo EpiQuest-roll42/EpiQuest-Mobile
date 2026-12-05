@@ -21,19 +21,7 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    final textTheme = TextTheme.of(context).copyWith(
-      labelMedium: const TextStyle(
-        fontFamily: 'Inter',
-        fontSize: 14,
-        color: AppColors.accentDefault,
-      ),
-      titleLarge: const TextStyle(
-        fontFamily: 'Lora',
-        fontSize: 28,
-        color: AppColors.textPrimary,
-      ),
-    );
-    final googleTextTheme = GoogleFonts.interTextTheme(TextTheme.of(context))
+    final textTheme = GoogleFonts.interTextTheme(TextTheme.of(context))
         .copyWith(
           labelMedium: const TextStyle(
             fontSize: 14,
@@ -85,7 +73,7 @@ class MyApp extends StatelessWidget {
           fixedSize: WidgetStatePropertyAll(Size.fromHeight(48)),
         ),
       ),
-      textTheme: googleTextTheme,
+      textTheme: textTheme,
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
           foregroundColor: WidgetStatePropertyAll(textTheme.labelMedium?.color),
