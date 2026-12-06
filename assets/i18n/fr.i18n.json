@@ -1,3 +1,45 @@
 {
-    "welcome": "Bienvenue"
+    "welcome": "Bienvenue",
+    "tagline": "Ta fiche et tes dés, partout.",
+    "create_account": "Créer un compte",
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "password": {
+        "password": "Mot de passe",
+        "show": "Afficher",
+        "hide": "Cacher",
+        "forgotten": "Mot de passe oublié ?",
+        "errors": {
+            "no_password": "Pas de mot de passe"
+        }
+    },
+    "email": {
+        "email": "Adresse e-mail",
+        "errors": {
+            "no_email": "Pas d'adresse e-mail",
+            "invalid_email": "L'adresse e-mail n'est pas valide"
+        }
+    },
+    "pseudo": {
+        "pseudo": "Pseudo",
+        "errors": {
+            "no_pseudo": "Vous devez choisir un pseudo."
+        }
+    },
+    "accept_tos": "J'accepte les conditions d'utilisation",
+    "account": {
+        "account": "Compte",
+        "account_and_security": {
+            "title": "Compte et sécurité",
+            "description": "E-mail, mot de passe, sessions"
+        },
+        "accessibility": {
+            "title": "Accessibilité",
+            "description": "Animations des dés, taille du texte"
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Rappel de séances"
+        }
+    }
 }

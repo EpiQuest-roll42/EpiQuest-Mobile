@@ -1,3 +1,45 @@
 {
-    "welcome": "Welcome"
+    "welcome": "Welcome",
+    "tagline": "Ta fiche et tes dés, partout.",
+    "create_account": "Create account",
+    "login": "Login",
+    "logout": "Logout",
+    "password": {
+        "password": "Password",
+        "show": "Show",
+        "hide": "Hide",
+        "forgotten": "Forgot password?",
+        "errors": {
+            "no_password": "No password"
+        }
+    },
+    "email": {
+        "email": "Email",
+        "errors": {
+            "no_email": "No email",
+            "invalid_email": "Not a valid email address"
+        }
+    },
+    "pseudo": {
+        "pseudo": "Pseudo",
+        "errors": {
+            "no_pseudo": "You need to choose a pseudonyme."
+        }
+    },
+    "accept_tos": "Accept Terms of Use",
+    "account": {
+        "account": "Account",
+        "account_and_security": {
+            "title": "Account and security",
+            "description": "Email, password, sessions"
+        },
+        "accessibility": {
+            "title": "Accessibility",
+            "description": "Dice animations, text size"
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Sessions reminder"
+        }
+    }
 }

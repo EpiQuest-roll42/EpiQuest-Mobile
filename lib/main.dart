@@ -1,8 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:roll42/colors.dart';
 import 'package:roll42/i18n/strings.g.dart';
+
+import 'package:roll42/screens/login_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,30 +21,83 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    final textTheme = GoogleFonts.interTextTheme(TextTheme.of(context))
+        .copyWith(
+          labelMedium: const TextStyle(
+            fontSize: 14,
+            color: AppColors.accentDefault,
+          ),
+          titleLarge: GoogleFonts.lora(
+            textStyle: const TextStyle(
+              fontSize: 28,
+              fontWeight: .bold,
+              color: AppColors.textPrimary,
+            ),
+          ),
+        );
+
+    final themeData = ThemeData(
+      inputDecorationTheme: const InputDecorationTheme(
+        floatingLabelAlignment: FloatingLabelAlignment.start,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        border: ShapedInputBorder(
+          shape: RoundedRectangleBorder(
+            side: BorderSide(color: AppColors.borderDefault),
+            borderRadius: BorderRadiusGeometry.all(Radius.circular(8)),
+          ),
+        ),
+        constraints: BoxConstraints(maxHeight: 48),
+      ),
+      outlinedButtonTheme: const OutlinedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStatePropertyAll(AppColors.backgroundRaised),
+          foregroundColor: WidgetStatePropertyAll(AppColors.textPrimary),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              side: BorderSide(color: AppColors.borderDefault),
+              borderRadius: BorderRadiusGeometry.all(Radius.circular(10)),
+            ),
+          ),
+          fixedSize: WidgetStatePropertyAll(Size.fromHeight(48)),
+        ),
+      ),
+      filledButtonTheme: const FilledButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStatePropertyAll(AppColors.accentDefault),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              // side: BorderSide(color: Color.fromARGB(1, 142, 123, 90)),
+              borderRadius: BorderRadiusGeometry.all(Radius.circular(10)),
+            ),
+          ),
+          fixedSize: WidgetStatePropertyAll(Size.fromHeight(48)),
+        ),
+      ),
+      textTheme: textTheme,
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: WidgetStatePropertyAll(textTheme.labelMedium?.color),
+        ),
+      ),
+      checkboxTheme: CheckboxTheme.of(context).copyWith(
+        fillColor: const .fromMap({
+          WidgetState.selected: AppColors.accentDefault,
+          WidgetState.any: Colors.transparent,
+        }),
+      ),
+      colorScheme: .fromSeed(
+        seedColor: AppColors.backgroundApp,
+        surface: AppColors.backgroundApp,
+      ),
+    );
+
     return MaterialApp(
       locale: TranslationProvider.of(context).flutterLocale,
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'My Home Page'),
+      title: 'Roll42',
+      theme: themeData,
+      home: const MyHomePage(),
     );
   }
 }
@@ -48,26 +105,13 @@ class MyApp extends StatelessWidget {
 /// Home page class
 class MyHomePage extends StatefulWidget {
   /// Home page constructor
-  const MyHomePage({required this.title, super.key});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  /// Page title
-  final String title;
+  const MyHomePage({super.key});
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
   bool french = false;
 
   @override
@@ -75,17 +119,6 @@ class _MyHomePageState extends State<MyHomePage> {
     super.initState();
     final localeString = french ? 'fr' : 'en';
     unawaited(LocaleSettings.setLocaleRaw(localeString));
-  }
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
   }
 
   Future<void> _switchLanguage() async {
@@ -96,61 +129,6 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Translations.of(context);
-
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            Text(t.welcome),
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            TextButton(
-              onPressed: _switchLanguage,
-              child: const Text('Switch language'),
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
-    );
+    return const LoginScreen();
   }
 }
