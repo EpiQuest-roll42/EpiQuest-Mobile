@@ -1,6 +1,5 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:roll42/i18n/strings.g.dart';
 import 'package:roll42/widgets/input.dart';
 import 'package:roll42/widgets/password_robustness_indicator.dart';
 
@@ -20,25 +19,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   String? _validatePseudo(String? value) {
     if (value == null || value.isEmpty) {
-      return t.pseudo.errors.no_pseudo;
+      return 'Vous devez choisir un pseudo.';
     }
     return null;
   }
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return t.email.errors.no_email;
+      return "Pas d'adresse e-mail";
     }
     if (EmailValidator.validate(value)) {
       return null;
     } else {
-      return t.email.errors.invalid_email;
+      return "L'adresse e-mail n'est pas valide";
     }
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return t.password.errors.no_password;
+      return 'Pas de mot de passe';
     }
     return null;
   }
@@ -57,8 +56,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Translations.of(context);
-
     return Scaffold(
       appBar: AppBar(
         title: const FittedBox(
@@ -84,7 +81,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Align(
                         alignment: AlignmentGeometry.centerLeft,
                         child: Text(
-                          t.create_account,
+                          'Créer un compte',
                           style: TextTheme.of(context).titleLarge,
                         ),
                       ),
@@ -95,7 +92,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
                               child: Input(
-                                label: t.pseudo.pseudo,
+                                label: 'Pseudo',
                                 validator: _validatePseudo,
                                 onSaved: (value) => _pseudo = value,
                               ),
@@ -103,7 +100,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
                               child: Input(
-                                label: t.email.email,
+                                label: 'Adresse e-mail',
                                 validator: _validateEmail,
                                 onSaved: (value) => _email = value,
                               ),
@@ -111,7 +108,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
                               child: Input(
-                                label: t.password.password,
+                                label: 'Mot de passe',
                                 obscureText: true,
                                 showObscureToggle: true,
                                 validator: _validatePassword,
@@ -130,7 +127,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   child: Row(
                     children: [
                       Checkbox(value: _acceptedTOS, onChanged: _onTOSChanged),
-                      Text(t.accept_tos),
+                      const Text("J'accepte les conditions d'utilisation"),
                     ],
                   ),
                 ),
@@ -140,7 +137,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               child: FilledButton(
                 onPressed: _onCreateAccountPressed,
-                child: Text(t.create_account),
+                child: const Text('Créer un compte'),
               ),
             ),
           ],

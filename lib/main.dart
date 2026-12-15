@@ -4,13 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/colors.dart';
-import 'package:roll42/i18n/strings.g.dart';
 
 import 'package:roll42/screens/login_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(ProviderScope(child: TranslationProvider(child: const MyApp())));
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 /// App class
@@ -92,9 +91,6 @@ class MyApp extends StatelessWidget {
     );
 
     return MaterialApp(
-      locale: TranslationProvider.of(context).flutterLocale,
-      supportedLocales: AppLocaleUtils.supportedLocales,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       title: 'Roll42',
       theme: themeData,
       home: const MyHomePage(),
@@ -112,20 +108,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  bool french = false;
-
-  @override
-  void initState() {
-    super.initState();
-    final localeString = french ? 'fr' : 'en';
-    unawaited(LocaleSettings.setLocaleRaw(localeString));
-  }
-
-  Future<void> _switchLanguage() async {
-    french = !french;
-    final localeString = french ? 'fr' : 'en';
-    await LocaleSettings.setLocaleRaw(localeString);
-  }
 
   @override
   Widget build(BuildContext context) {

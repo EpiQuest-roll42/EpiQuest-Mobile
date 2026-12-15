@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/colors.dart';
-import 'package:roll42/i18n/strings.g.dart';
 
 class Input extends StatefulWidget {
   const Input({
@@ -45,8 +44,6 @@ class _InputState extends State<Input> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Translations.of(context);
-
     return FormField<String>(
       initialValue: widget.initialValue,
       onSaved: widget.onSaved,
@@ -78,9 +75,7 @@ class _InputState extends State<Input> {
                 suffixIcon: widget.showObscureToggle
                     ? TextButton(
                         onPressed: _toggleObscured,
-                        child: Text(
-                          isTextObscured ? t.password.show : t.password.hide,
-                        ),
+                        child: Text(isTextObscured ? 'Afficher' : 'Cacher'),
                       )
                     : null,
               ),

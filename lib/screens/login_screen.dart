@@ -1,6 +1,5 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:roll42/i18n/strings.g.dart';
 import 'package:roll42/screens/account_screen.dart';
 import 'package:roll42/screens/register_screen.dart';
 import 'package:roll42/widgets/input.dart';
@@ -19,18 +18,18 @@ class _LoginScreenState extends State<LoginScreen> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return t.email.errors.no_email;
+      return "Pas d'adresse e-mail";
     }
     if (EmailValidator.validate(value)) {
       return null;
     } else {
-      return t.email.errors.invalid_email;
+      return "L'adresse e-mail n'est pas valide";
     }
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return t.password.errors.no_password;
+      return 'Pas de mot de passe';
     }
     return null;
   }
@@ -54,8 +53,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Translations.of(context);
-
     return Scaffold(
       body: Center(
         child: Padding(
@@ -66,10 +63,10 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Spacer(),
-              Column(
+              const Column(
                 children: [
-                  const Image(image: AssetImage('assets/images/long_logo.png')),
-                  Text(t.tagline),
+                  Image(image: AssetImage('assets/images/long_logo.png')),
+                  Text('Ta fiche et tes dés, partout.'),
                 ],
               ),
               const Spacer(),
@@ -83,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: .stretch,
                       children: [
                         Input(
-                          label: t.email.email,
+                          label: 'Adresse e-mail',
                           keyboardType: .emailAddress,
                           validator: _validateEmail,
                           onSaved: (value) => _email = value,
@@ -91,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 10),
                           child: Input(
-                            label: t.password.password,
+                            label: 'Mot de passe',
                             keyboardType: .visiblePassword,
                             obscureText: true,
                             showObscureToggle: true,
@@ -108,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                             onPressed: () {},
-                            child: Text(t.password.forgotten),
+                            child: const Text('Mot de passe oublié ?'),
                           ),
                         ),
                         // Login button
@@ -116,7 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: FilledButton(
                             onPressed: _onLoginPressed,
-                            child: Text(t.login),
+                            child: const Text('Se connecter'),
                           ),
                         ),
                       ],
@@ -127,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: OutlinedButton(
                       onPressed: () => _onCreateAccountPressed(context),
-                      child: Text(t.create_account),
+                      child: const Text('Créer un compte'),
                     ),
                   ),
                 ],

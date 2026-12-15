@@ -2,7 +2,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:roll42/colors.dart';
 import 'package:roll42/extensions/widget_list.dart';
-import 'package:roll42/i18n/strings.g.dart';
 import 'package:roll42/widgets/campaign_selection_button.dart';
 import 'package:roll42/widgets/pawns/ally.dart';
 
@@ -11,8 +10,6 @@ class AccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = Translations.of(context);
-
     return Scaffold(
       body: Padding(
         padding: MediaQuery.of(
@@ -66,9 +63,9 @@ class AccountScreen extends StatelessWidget {
                   ), // TODO: Replace with real data
                   const CampaignSelectionButton(),
                   const CampaignSelectionButton(),
-                  Text(
-                    t.account.account,
-                    style: const TextStyle(fontSize: 18, fontWeight: .bold),
+                  const Text(
+                    'Mon compte',
+                    style: TextStyle(fontSize: 18, fontWeight: .bold),
                   ),
                   Container(
                     decoration: const BoxDecoration(
@@ -78,23 +75,23 @@ class AccountScreen extends StatelessWidget {
                       ),
                       borderRadius: BorderRadius.all(Radius.circular(12)),
                     ),
-                    child: Column(
+                    child: const Column(
                       children: [
                         SettingsCategoryButton(
-                          title: t.account.account_and_security.title,
+                          title: 't.account.account_and_security.title',
                           description:
-                              t.account.account_and_security.description,
+                              't.account.account_and_security.description',
                           position: .top,
                         ),
-                        const Divider(height: 0),
+                        Divider(height: 0),
                         SettingsCategoryButton(
-                          title: t.account.accessibility.title,
-                          description: t.account.accessibility.description,
+                          title: 't.account.accessibility.title'  ,
+                          description: 't.account.accessibility.description',
                         ),
-                        const Divider(height: 0),
+                        Divider(height: 0),
                         SettingsCategoryButton(
-                          title: t.account.notifications.title,
-                          description: t.account.notifications.description,
+                          title: 't.account.notifications.title',
+                          description: 't.account.notifications.description',
                           position: .bottom,
                         ),
                       ],
@@ -105,7 +102,10 @@ class AccountScreen extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(top: 14, bottom: 10),
-              child: FilledButton(onPressed: () {}, child: Text(t.logout)),
+              child: FilledButton(
+                onPressed: () {},
+                child: const Text('Se déconnecter'),
+              ),
             ),
           ],
         ),
